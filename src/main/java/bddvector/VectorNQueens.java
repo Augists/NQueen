@@ -1,6 +1,7 @@
 package bddvector;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 
 import jdd.bdd.BDD;
 
@@ -66,10 +67,15 @@ public class VectorNQueens {
 
 		// declare var line by line
 		int all = N * N;
-		bdds = new int[all];
+		if (BDDVector.reuse) {
+			// Reserve the shared field variables before the full board variables.
+			BDDVector.createVar(Arrays.stream(BDDVector.varNumList).max().getAsInt());
+			bdds = BDDVector.otherVars;
+		} else {
+			bdds = BDDVector.createVar(all);
+		}
 		nbdds = new int[all];
 		for (int i = 0; i < all; i++) {
-			bdds[i] = bdd.createVar();
 			nbdds[i] = bdd.ref(bdd.not(bdds[i]));
 		}
 
