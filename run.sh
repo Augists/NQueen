@@ -1,11 +1,14 @@
-mvn clean
-clear
-mvn compile
-cd target/classes/
+#!/usr/bin/env bash
+set -eu
+cd "$(dirname "$0")"
+
+mkdir -p target/classes
+javac -encoding UTF-8 -sourcepath src/main/java -d target/classes \
+    src/main/java/bddvector/VectorNQueens.java
+cd target/classes
 
 n=8
-
-java bddvector.NDDQueens $n 8
+java bddvector.VectorNQueens "$n" "$n"
 
 # n=8
 # java jdd.examples.BDDQueens $n -Xmx32768m
@@ -223,6 +226,3 @@ java bddvector.NDDQueens $n 8
 # java ndd.NDDQueens $n 25 -Xmx32768m
 # java ndd.NDDQueens $n 26 -Xmx32768m
 # java ndd.NDDQueens $n 27 -Xmx32768m
-
-cd ..
-cd ..

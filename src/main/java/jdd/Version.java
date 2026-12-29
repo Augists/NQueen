@@ -12,7 +12,7 @@ public class Version {
 	public static final int build = 104;
 	public static final String date = "12 February 2012";
 
-	public static void main(String[]_) {
+	public static void main(String[] args) {
 		System.out.println("JDD build " + build);
 	}
 }
